@@ -1,4 +1,4 @@
-### Welcome to the Processor-design wiki!
+
 
 ![logical_op drawio](https://github.com/Sameekshapu/Processor-design/assets/109358747/3c85a6ef-affa-4863-85c4-52b12f9e20c2)
 
