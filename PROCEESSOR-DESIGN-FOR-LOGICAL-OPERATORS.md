@@ -86,4 +86,108 @@ RISC V does not have NOT, NOT is done with an XOR
                                    t0             0000 1111 1111 1111 1100 0011 1111 1111
 
 
+LOGICAL OPERATORS IN IF Statements
+
+
+if (cond1 and con2) then 
+
+if_branch
+
+else
+
+else_branch
+
+
+#Compare t0 with s1
+
+#assume s1 = 00001001
+
+if (t0 < 0) || (t0 >= s1) goto L_error 
+
+# transalate directory to RISC-V 
+
+blt  t0, x0, L_error
+
+bge  t0, s1, L_error
+
+...
+
+L_error:
+
+#shortcut 
+
+bgeu  t0, s1, L_error
+
+
+
+                   if (cond1 and con2) then 
+
+                   if_branch
+
+                   else
+
+                   else_branch
+
+
+           PSEUDOCODE
+
+                   if ! cond1 goto else 
+
+                   if ! cond2 goto else 
+
+                        if_branch
+                    goto endif
+
+           else : 
+                    else_branch
+
+           endif : 
+
+
+----------------------------------------------------------------------------------------
+      //OR operation
+     
+                   if (cond1 or con2) then 
+
+                   if_branch
+
+                   else
+
+                   else_branch
+
+
+           PSEUDOCODE
+
+                   if cond1 goto if
+
+                   if ! cond2 goto else 
+
+                   if:                   
+
+                        if_branch
+                    goto endif
+
+           else : 
+                    else_branch
+
+           endif : 
+
+--------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
